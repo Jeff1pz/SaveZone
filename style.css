@@ -1,0 +1,164 @@
+/* --- GLOBAL VARIABLES --- */
+:root {
+    --primary-color: #10b981; 
+    --primary-hover: #059669;
+    --bg-gradient: linear-gradient(135deg, #f0fdf4 0%, #d1fae5 100%);
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --white: #ffffff;
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --gold: #f59e0b;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+body { background: var(--bg-gradient); color: var(--text-main); min-height: 100vh; }
+
+/* --- AUTH PAGES (Login/Create) --- */
+body.auth-page { display: flex; align-items: center; justify-content: center; padding: 20px; }
+.login-container { background: var(--white); padding: 2.5rem; border-radius: 16px; box-shadow: var(--shadow); width: 100%; max-width: 400px; text-align: center; }
+.logo-area { margin-bottom: 1.5rem; }
+.logo-icon { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 0.5rem; }
+h2 { font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem; }
+p.subtitle { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 2rem; }
+
+/* --- FORM ELEMENTS --- */
+.form-group { margin-bottom: 1.25rem; text-align: left; }
+label { display: block; margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--text-main); }
+input { width: 100%; padding: 0.75rem 1rem; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 1rem; transition: border-color 0.2s; outline: none; }
+input:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); }
+.btn-primary { width: 100%; padding: 0.75rem; background-color: var(--primary-color); color: white; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s; margin-top: 0.5rem; }
+.btn-primary:hover { background-color: var(--primary-hover); }
+
+.form-footer, .divider, .signup-area { margin-top: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+.form-footer { display: flex; justify-content: space-between; }
+.checkbox-group { display: flex; gap: 5px; }
+.signup-area a, .forgot-link { color: var(--primary-color); text-decoration: none; font-weight: 600; }
+
+/* --- DASHBOARD LAYOUT --- */
+.navbar { background: var(--white); padding: 1rem 2rem; box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center; }
+.logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+.btn-logout { text-decoration: none; color: var(--text-muted); font-weight: 500; }
+
+.dashboard-container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+
+/* Header with Add Button */
+.dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+
+.btn-add-new { background-color: var(--primary-color); color: white; padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 6px rgba(16, 185, 129, 0.2); }
+.btn-add-new:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
+
+/* --- STATS SECTION & SUMMARY --- */
+.stats-section { background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); margin-bottom: 2rem; }
+.stats-section h3 { margin-bottom: 1rem; color: var(--text-main); }
+
+.stats-summary { display: flex; gap: 1rem; margin-bottom: 1.5rem; }
+.stat-box { flex: 1; padding: 1rem; border-radius: 8px; text-align: center; color: white; }
+.stat-box h4 { font-size: 0.9rem; font-weight: 500; opacity: 0.9; margin-bottom: 0.25rem; }
+.stat-box p { font-size: 1.5rem; font-weight: 700; }
+.box-saved { background: linear-gradient(135deg, #10b981, #059669); }
+.box-spent { background: linear-gradient(135deg, #f59e0b, #d97706); }
+
+/* --- NEW: DUAL CHARTS --- */
+.charts-wrapper { display: flex; gap: 1rem; flex-wrap: wrap; }
+.chart-box { flex: 1; min-width: 300px; }
+.chart-title { text-align: center; color: var(--text-muted); margin-bottom: 0.5rem; font-size: 0.9rem; font-weight: 600; }
+.chart-container { width: 100%; height: 180px; background-color: #f9fafb; border-radius: 8px; position: relative; }
+
+/* Goals List */
+.goals-grid { display: grid; gap: 1.5rem; }
+.goal-card { background: var(--white); padding: 1.5rem; border-radius: 12px; box-shadow: var(--shadow); border-left: 5px solid var(--primary-color); position: relative; }
+.goal-card.completed { border-left-color: var(--gold); }
+.goal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem; }
+.goal-title { font-weight: 700; font-size: 1.2rem; }
+.goal-amount { font-size: 1rem; color: var(--text-muted); font-weight: 600; }
+
+/* Progress Bar */
+.progress-container { 
+    background-color: #e5e7eb; 
+    border-radius: 99px; 
+    height: 24px; 
+    width: 100%; 
+    margin: 1rem 0; 
+    overflow: hidden; 
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-bar { 
+    height: 100%; 
+    border-radius: 99px; 
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); 
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; 
+    padding-right: 10px;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+    background-image: linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.15) 25%,
+        transparent 25%,
+        transparent 50%,
+        rgba(255, 255, 255, 0.15) 50%,
+        rgba(255, 255, 255, 0.15) 75%,
+        transparent 75%,
+        transparent
+    );
+    background-size: 1rem 1rem;
+    background-color: var(--primary-color);
+}
+.goal-card.completed .progress-bar { background-color: var(--gold); }
+
+/* Action Buttons */
+.card-actions { display: flex; gap: 8px; margin-top: 1rem; border-top: 1px solid #f3f4f6; padding-top: 1rem; }
+.btn-action { flex: 1; padding: 10px; border: none; border-radius: 6px; font-size: 0.85rem; font-weight: 600; cursor: pointer; color: white; transition: opacity 0.2s; }
+.btn-action:hover { opacity: 0.9; }
+.btn-deposit { background-color: var(--primary-color); }
+.btn-withdraw { background-color: #f59e0b; } 
+.btn-edit { background-color: #3b82f6; }
+.btn-delete { position: absolute; top: 15px; right: 15px; background: none; border: none; color: #fab1b1; cursor: pointer; font-size: 1.5rem; line-height: 1; }
+.btn-delete:hover { color: var(--danger); }
+
+/* --- MODAL STYLES --- */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 2rem; border-radius: 12px; width: 90%; max-width: 400px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); position: relative; animation: slideDown 0.3s ease-out; }
+@keyframes slideDown { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.close-modal-btn { position: absolute; top: 15px; right: 20px; font-size: 1.5rem; cursor: pointer; color: var(--text-muted); }
+.close-modal-btn:hover { color: var(--text-main); }
+.success-icon { font-size: 4rem; color: var(--primary-color); margin-bottom: 1rem; display: block; }
+.modal-text { margin-bottom: 1.5rem; color: var(--text-muted); }
+.btn-full { width: 100%; margin-top: 1rem; }
+
+/* --- TIPS SECTION --- */
+.tips-section { margin-top: 4rem; border-top: 1px solid #e5e7eb; padding-top: 2rem; }
+.tips-section h3 { margin-bottom: 1.5rem; font-size: 1.4rem; color: var(--text-main); }
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.tip-card { background-color: #fffbeb; border: 1px solid #fcd34d; border-left: 5px solid #f59e0b; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); transition: transform 0.2s; }
+.tip-card:hover { transform: translateY(-5px); }
+.tip-icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.tip-card h4 { color: #92400e; margin-bottom: 0.5rem; font-weight: 700; }
+.tip-card p { font-size: 0.9rem; color: #78350f; line-height: 1.5; }
+
+/* --- FOOTER --- */
+.main-footer { text-align: center; padding: 3rem 1rem; color: var(--text-muted); font-size: 0.85rem; background: transparent; margin-top: auto; }
+.main-footer p { margin-bottom: 0.5rem; }
+
+@media (max-width: 600px) {
+    .tips-section { margin-top: 3rem; }
+    .tip-card { padding: 1.25rem; }
+    .stats-summary { flex-direction: column; }
+    .charts-wrapper { flex-direction: column; }
+}
+
+/* --- QUIZ STYLES --- */
+.btn-quiz { background-color: #8b5cf6; color: white; padding: 10px 20px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 6px rgba(139, 92, 246, 0.2); transition: all 0.2s; }
+.btn-quiz:hover { background-color: #7c3aed; transform: translateY(-1px); }
+.quiz-q { font-size: 1.1rem; font-weight: 600; margin-bottom: 1rem; color: var(--text-main); }
+.quiz-options { display: flex; flex-direction: column; gap: 10px; }
+.quiz-options button { background-color: #f3f4f6; border: 2px solid transparent; padding: 12px; border-radius: 8px; text-align: left; font-size: 0.95rem; cursor: pointer; transition: all 0.2s; color: var(--text-main); }
+.quiz-options button:hover { background-color: #e5e7eb; border-color: #d1d5db; }
+#adviceList li { margin-bottom: 10px; }

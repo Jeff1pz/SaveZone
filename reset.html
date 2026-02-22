@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Password - SmartSaver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <div class="login-container">
+        <div class="logo-area">
+            <div class="logo-icon">🔑</div>
+            <h2>New Password</h2>
+            <p class="subtitle">Create a new secure password</p>
+        </div>
+
+        <form id="resetForm">
+            <div class="form-group">
+                <label for="newPassword">New Password</label>
+                <input type="password" id="newPassword" placeholder="New password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" placeholder="Confirm password" required>
+            </div>
+            
+            <button type="submit" class="btn-primary">Reset Password</button>
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

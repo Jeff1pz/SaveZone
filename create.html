@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - SmartSaver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+    <div class="login-container">
+        <div class="logo-area">
+            <div class="logo-icon">🌱</div>
+            <h2>Create Account</h2>
+            <p class="subtitle">Start your savings journey today</p>
+        </div>
+
+        <form id="signupForm">
+            <div class="form-group">
+                <label for="fullname">Full Name</label>
+                <input type="text" id="fullname" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Create a password" required>
+            </div>
+            <div class="form-group">
+                <label for="confirm_password">Confirm Password</label>
+                <input type="password" id="confirm_password" placeholder="Confirm your password" required>
+            </div>
+            <button type="submit" class="btn-primary">Sign Up</button>
+        </form>
+
+        <div class="signup-area">
+            Already have an account? <a href="index.html">Log In</a>
+        </div>
+    </div>
+
+    <div id="successModal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center;">
+            <div class="success-icon">✅</div>
+            <h3>Account Created!</h3>
+            <p class="modal-text">Your account has been successfully set up. You can now log in to start tracking.</p>
+            <button class="btn-primary btn-full" onclick="goToLogin()">Go to Login</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

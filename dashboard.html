@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - SaveZone</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🌱 SaveZone</div>
+        <a href="index.html" class="btn-logout" onclick="logout()">Log Out</a>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <div class="dashboard-header">
+            <h2>🎯 Your Goals</h2>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-quiz" id="openQuizBtn">
+                    📝 Savings Quiz
+                </button>
+                <button class="btn-add-new" id="openModalBtn">
+                    + Add New Goal
+                </button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h3>📈 Savings vs. Spending</h3>
+            
+            <div class="stats-summary">
+                <div class="stat-box box-saved">
+                    <h4>Total Saved</h4>
+                    <p id="totalSavedEl">₱0</p>
+                </div>
+                <div class="stat-box box-spent">
+                    <h4>Total Deduction</h4>
+                    <p id="totalSpentEl">₱0</p>
+                </div>
+            </div>
+
+            <div class="charts-wrapper">
+                <div class="chart-box">
+                    <h4 class="chart-title">Savings Trend</h4>
+                    <div class="chart-container">
+                        <canvas id="savingsChart"></canvas>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h4 class="chart-title">Spending Trend</h4>
+                    <div class="chart-container">
+                        <canvas id="spendingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="goalsContainer" class="goals-grid">
+            </div>
+
+        <div class="tips-section">
+            <h3>💡 Smart Saving Tips</h3>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">🛑</div>
+                    <h4>The 24-Hour Rule</h4>
+                    <p>Want to buy something expensive? Wait 24 hours. Often, the urge to buy fades away.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📊</div>
+                    <h4>50/30/20 Rule</h4>
+                    <p>Try splitting income: 50% Needs, 30% Wants, and 20% Savings/Debt repayment.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">☕</div>
+                    <h4>The Latte Factor</h4>
+                    <p>Cooking at home instead of buying coffee/lunch can save you ₱5,000+ per month.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">📅</div>
+                    <h4>Automate It</h4>
+                    <p>Set up an automatic transfer to your savings account on payday. Pay yourself first!</p>
+                </div>
+            </div>
+        </div>
+
+    </div> 
+    
+    <footer class="main-footer">
+        <p>&copy; 2024 SmartSaver. All rights reserved.</p>
+        <p>Start small, dream big. 🌱</p>
+    </footer>
+
+    <div id="addGoalModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal-btn" id="closeModalBtn">&times;</span>
+            <h3>➕ Create New Goal</h3>
+            <form id="goalForm">
+                <div class="form-group">
+                    <label>Goal Name</label>
+                    <input type="text" id="goalName" placeholder="e.g. Dream Vacation" required>
+                </div>
+                <div class="form-group">
+                    <label>Target Amount (₱)</label>
+                    <input type="number" id="targetAmount" placeholder="10000" required>
+                </div>
+                <div class="form-group">
+                    <label>Starting Balance (₱)</label>
+                    <input type="number" id="currentAmount" placeholder="0" required>
+                </div>
+                <button type="submit" class="btn-primary">Save Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="quizModal" class="modal-overlay">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-modal-btn" id="closeQuizBtn">&times;</span>
+            <h3 id="quizTitle">📝 Student Savings Quiz</h3>
+            <div id="quizQuestions">
+                <div class="quiz-step" id="step1">
+                    <p class="quiz-q">1. It's lunchtime between classes. What's your go-to move?</p>
+                    <div class="quiz-options">
+                        <button onclick="nextQuizStep(1, 'A')">A) Buy fast food or eat out with friends.</button>
+                        <button onclick="nextQuizStep(1, 'B')">B) Buy whatever is cheapest at the convenience store.</button>
+                        <button onclick="nextQuizStep(1, 'C')">C) Eat the balanced lunch I packed from home.</button>
+                    </div>
+                </div>
+                <div class="quiz-step" id="step2" style="display: none;">
+                    <p class="quiz-q">2. A new character drops in your favorite game, or your phone needs a new battery. How do you handle it?</p>
+                    <div class="quiz-options">
+                        <button onclick="nextQuizStep(2, 'A')">A) Spend my cash immediately or ask for an advance.</button>
+                        <button onclick="nextQuizStep(2, 'B')">B) Pull the money out of my general savings.</button>
+                        <button onclick="nextQuizStep(2, 'C')">C) Wait and use funds I specifically saved up, or fix the tech myself.</button>
+                    </div>
+                </div>
+                <div class="quiz-step" id="step3" style="display: none;">
+                    <p class="quiz-q">3. How often do you set aside money for savings?</p>
+                    <div class="quiz-options">
+                        <button onclick="finishQuiz('A')">A) Rarely, usually only if I have leftover money.</button>
+                        <button onclick="finishQuiz('B')">B) Sometimes, but I don't track it well.</button>
+                        <button onclick="finishQuiz('C')">C) Every time I get an allowance or paycheck.</button>
+                    </div>
+                </div>
+            </div>
+            <div id="quizResult" style="display: none; text-align: left;">
+                <h4 style="color: var(--primary-color); margin-bottom: 1rem; font-size: 1.2rem;">Your Custom Advice:</h4>
+                <ul id="adviceList" style="line-height: 1.6; color: var(--text-muted); padding-left: 20px;"></ul>
+                <button class="btn-primary" style="margin-top: 1.5rem;" onclick="closeQuiz()">Got it, thanks!</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="congratsModal" class="modal-overlay">
+        <div class="modal-content" style="text-align: center; border-top: 5px solid gold;">
+            <div class="success-icon">🎉</div>
+            <h3 style="color: #d97706;">Goal Achieved!</h3>
+            <p class="modal-text" id="congratsText">You reached your target! Amazing work!</p>
+            <button class="btn-primary btn-full" onclick="closeCongrats()">Keep Saving!</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
